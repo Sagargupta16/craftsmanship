@@ -35,14 +35,10 @@ jobs:
       - uses: actions/checkout@v7
 
       # Every markdown file is globbed, so new docs are covered without
-      # editing this workflow. CLAUDE.md is the one exclusion: it links to the
-      # parent workspace this repo lives in and those paths do not exist here.
-      # --exclude-path takes a regex against the path, so the bare filename
-      # matches; './CLAUDE.md' does not.
+      # editing this workflow.
       - name: lychee
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
             --no-progress
-            --exclude-path CLAUDE.md
             './**/*.md'

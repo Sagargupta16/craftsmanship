@@ -12,6 +12,7 @@ Nothing to build. The check that must pass is the pinned `skillcheck lint ./skil
 
 - `renovate.json` extends the shared preset, which auto-merges, so GitHub Action bumps reach `main` with the two `ci.yml` jobs as the only gate.
 - Renovate cannot read the `skillcheck` version inside the `npx` call. Bump it by hand, in `ci.yml` and `CONTRIBUTING.md`.
+- `docs/readme/*.svg` are drawn by `python scripts/build_pictures.py`, which reads the skill files and stops when a line it shows is no longer in them. Run it after changing a table it quotes; never edit the SVGs.
 
 ## Gotchas
 

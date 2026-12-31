@@ -2,25 +2,39 @@
 
 [![CI](https://github.com/Sagargupta16/craftsmanship/actions/workflows/ci.yml/badge.svg)](https://github.com/Sagargupta16/craftsmanship/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Skills that encode engineering discipline -- think before coding, verify before claiming done, ship with care.
+Seven skills that make an AI coding agent work like a careful engineer: plan before a big change, look before a risky command, prove it before saying done.
 
-These are agent-agnostic skills compatible with 75+ AI coding agents (Claude Code, Cursor, Codex, Cline, Gemini CLI, GitHub Copilot, and more) via the [`skills`](https://skills.sh) ecosystem.
-
-## Install
-
-```bash
-npx skills add sagargupta16/craftsmanship
-```
-
-The CLI detects which coding agents you have installed; if it finds none, it prompts you to pick. The run is interactive by default: you confirm what gets installed, and you choose between symlinking into each agent's skills directory (upstream's recommended method) and copying real files. `-y` skips the confirmations, `--all` installs every skill to every agent without them, and `--copy` forces real files. When an agent runs the command rather than a human, the CLI detects that and installs non-interactively.
-
-Other flags worth knowing:
+<p>
+<picture>
+  <source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="docs/readme/install-dark-phone.svg">
+  <source media="(max-width: 1011px)" srcset="docs/readme/install-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/install-dark.svg">
+  <img src="docs/readme/install-light.svg" width="880" alt="In a terminal, npx skills add Sagargupta16/craftsmanship finds and installs 7 skills: plan, guard, debug, verify, review, ship and audit. Later someone asks the agent: is the migration done? The verify skill loads. The agent ran the migration, verified the schema and tested the rollback before it says yes.">
+</picture>
+</p>
 
 ```bash
-npx skills add sagargupta16/craftsmanship -g   # user-level instead of project-level
-npx skills update                              # refresh installed skills
-npx skills list                                # see what is installed
+npx skills add Sagargupta16/craftsmanship
 ```
+
+Works with Claude Code, Codex, Grok Build (formerly Cursor), GitHub Copilot, Gemini CLI and every other agent the [`skills`](https://github.com/vercel-labs/skills#supported-agents) installer knows.
+
+**[How it works](#how-it-works) | [The skills](#the-skills) | [Install for your agent](#install) | [Philosophy](#philosophy) | [Contribute](#contributing)**
+
+## How It Works
+
+<p>
+<picture>
+  <source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="docs/readme/how-it-works-dark-phone.svg">
+  <source media="(max-width: 1011px)" srcset="docs/readme/how-it-works-light-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/how-it-works-dark.svg">
+  <img src="docs/readme/how-it-works-light.svg" width="880" alt="Seven moments in the work of an agent, each with the skill that loads and the line it looks up. A feature touches six files: plan says a full written plan. It wants to run git push --force: guard says it overwrites remote history. The second fix did not work either: debug says stop and state your assumptions. It is about to say done: verify says run the migration, verify the schema, test the rollback. It reads its own change: review asks whether it breaks existing behavior. The pull request goes out: ship says last chance to catch secrets. A new repo is set up: audit says code without a license is all rights reserved.">
+</picture>
+</p>
+
+1. **At the start** your agent reads only the name and the description of each skill.
+2. **When a moment fits a description**, it loads that skill in full. You do not have to call it.
+3. **The tables do the work.** They turn "verify it works" into a lookup: the kind of change on the left, what to check on the right.
 
 ## The Skills
 
@@ -34,11 +48,95 @@ npx skills list                                # see what is installed
 | [**audit**](skills/audit/SKILL.md) | Setting up a new repo or auditing an existing one for hygiene issues |
 | [**ship**](skills/ship/SKILL.md) | Preparing to ship -- opening a PR, cutting a release, deploying |
 
-## What a Skill Looks Like
+<details>
+<summary><b>What a skill looks like inside</b></summary>
 
 Each file is YAML frontmatter plus a markdown body written to be read by an agent mid-task. The tables are the load-bearing part -- they turn a vague instruction ("verify it works") into a lookup. [`skills/verify/SKILL.md`](skills/verify/SKILL.md) opens with a Change Type to Minimum Verification table, so an agent that just finished a database migration reads "Run migration, verify schema, test rollback" instead of guessing.
 
 The `description` field in the frontmatter is what the agent matches against, so it names the triggers explicitly ("Use when completing a task, before claiming work is done, or before creating a PR"). The body is what the agent reads once triggered.
+
+</details>
+
+## Install
+
+<details open>
+<summary><b>Claude Code</b></summary>
+
+```bash
+npx skills add Sagargupta16/craftsmanship -a claude-code
+```
+
+The skills land in `.claude/skills/` of your project. They load by themselves; `/verify` calls one by name.
+
+</details>
+
+<details>
+<summary><b>Codex</b></summary>
+
+```bash
+npx skills add Sagargupta16/craftsmanship -a codex
+```
+
+They land in `.agents/skills/`. Type `$verify` to [call one by name](https://developers.openai.com/codex/skills).
+
+</details>
+
+<details>
+<summary><b>Grok Build (formerly Cursor)</b></summary>
+
+```bash
+npx skills add Sagargupta16/craftsmanship -a grok
+```
+
+They land in `.agents/skills/`. `-a cursor` puts them in the same folder.
+
+</details>
+
+<details>
+<summary><b>GitHub Copilot</b></summary>
+
+```bash
+npx skills add Sagargupta16/craftsmanship -a github-copilot
+```
+
+They land in `.agents/skills/`.
+
+</details>
+
+<details>
+<summary><b>Another agent, or several at once</b></summary>
+
+```bash
+npx skills add Sagargupta16/craftsmanship                      # asks which agents you use
+npx skills add Sagargupta16/craftsmanship -a claude-code codex # two agents, no question about it
+npx skills add Sagargupta16/craftsmanship -g                   # for all your projects
+```
+
+The installer asks before it writes, and lets you choose between links and real files. `-y` skips the questions, `--copy` takes real files. When an agent runs the command, it installs without asking. The [supported agents table](https://github.com/vercel-labs/skills#supported-agents) has every agent and the folder it reads.
+
+</details>
+
+<details>
+<summary><b>Only some of the skills</b></summary>
+
+```bash
+npx skills add Sagargupta16/craftsmanship --list                              # see them first
+npx skills add Sagargupta16/craftsmanship --skill plan                        # one
+npx skills add Sagargupta16/craftsmanship --skill debug --skill verify --skill review
+```
+
+</details>
+
+<details>
+<summary><b>See, update, remove</b></summary>
+
+```bash
+npx skills list
+npx skills update
+npx skills remove verify
+```
+
+</details>
 
 ## Philosophy
 
@@ -49,31 +147,10 @@ Four rules run through the skills:
 3. **Reproduce before you theorize.** A bug you cannot trigger on demand is a bug you cannot confirm you fixed.
 4. **Small reversible actions are free. Destructive actions need confirmation.** `rm -rf`, `git push --force`, `DROP TABLE` -- pause and confirm.
 
-## Install Individual Skills
-
-Use `--skill` to install a subset instead of the whole set:
-
-```bash
-npx skills add sagargupta16/craftsmanship --skill plan
-npx skills add sagargupta16/craftsmanship --skill debug --skill verify --skill review
-npx skills add sagargupta16/craftsmanship --list   # see what is available first
-```
-
-`--agent` narrows the install the same way (`--agent claude-code --agent cursor`), and `--agent '*'` targets every agent the CLI knows about.
-
-## Compatible Agents
-
-Installed skills work with any agent that reads `.agents/skills/` or an agent-specific directory. The CLI handles the fan-out:
-
-- Claude Code (`.claude/skills/`), Cursor, Codex, GitHub Copilot, Gemini CLI, OpenCode
-- Cline, Windsurf, Zed, Warp, Amp, Antigravity, Continue, Kilo Code, Roo Code, Trae
-- Augment, Goose, Droid, Junie, Qwen Code, Grok Build, Kiro CLI, OpenHands
-- Deep Agents, Firebender, Kimi Code CLI, Devin for Terminal
-- Any other agent that supports the SKILL.md format
-
-The full, authoritative list of agents and the exact install paths each one uses lives in the upstream [supported agents table](https://github.com/vercel-labs/skills#supported-agents).
-
 ## Structure
+
+<details>
+<summary><b>Show the files</b></summary>
 
 ```
 craftsmanship/
@@ -85,6 +162,8 @@ craftsmanship/
 ├── .gitignore
 ├── renovate.json
 ├── .github/workflows/ci.yml
+├── docs/readme/              the pictures above
+├── scripts/build_pictures.py  draws them from the skills
 └── skills/
     ├── plan/SKILL.md
     ├── guard/SKILL.md
@@ -94,6 +173,8 @@ craftsmanship/
     ├── audit/SKILL.md
     └── ship/SKILL.md
 ```
+
+</details>
 
 Each skill is self-contained -- a single `SKILL.md` with YAML frontmatter and markdown body.
 
@@ -105,8 +186,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the proposal flow, the required front
 
 ## Also By This Author
 
-- [`sagar-dev-skills`](https://github.com/Sagargupta16/claude-skills) -- Claude Code plugin marketplace with 16 plugins including hooks, agents, and commands
-- [`claude-cost-optimizer`](https://github.com/Sagargupta16/claude-cost-optimizer) -- Save 30-60% on Claude Code costs
+- [`sagar-dev-skills`](https://github.com/Sagargupta16/claude-skills) -- Claude Code plugin marketplace with skills, hooks, agents, and commands
+- [`claude-cost-optimizer`](https://github.com/Sagargupta16/claude-cost-optimizer) -- Grades a Claude Code setup, prices its usage, and explains what drives the cost
 
 ## License
 

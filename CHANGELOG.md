@@ -4,6 +4,15 @@ Entries are dated, not versioned. There are no git tags or GitHub releases: the
 `skills` CLI installs from the default branch, so the newest commit on `main` is
 the release.
 
+## 2026-12-31
+
+### Added
+- README -- two animated pictures, what the install gives you and which skill loads at which moment, drawn by `scripts/build_pictures.py` from the skill files
+- README -- one section to open per agent, with the command and the folder the skills land in
+
+### Fixed
+- README -- the "also by" list no longer quotes a saving for claude-cost-optimizer, which claims none itself, or a plugin count for the marketplace
+
 ## 2026-09-06
 
 ### Added

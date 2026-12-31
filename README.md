@@ -85,10 +85,10 @@ They land in `.agents/skills/`. Type `$verify` to [call one by name](https://dev
 <summary><b>Grok Build (formerly Cursor)</b></summary>
 
 ```bash
-npx skills add Sagargupta16/craftsmanship -a cursor
+npx skills add Sagargupta16/craftsmanship -a grok
 ```
 
-They land in `.agents/skills/`. The installer still lists it as `cursor`.
+They land in `.agents/skills/`. `-a cursor` puts them in the same folder.
 
 </details>
 

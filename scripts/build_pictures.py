@@ -566,6 +566,7 @@ for _, skill, *words in MOMENTS:
     body = (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
     assert all(word in body for word in words), f"{skill} no longer says {words}"
 assert sorted(skill for _, skill, *_ in MOMENTS) == SKILLS
+assert sorted(name for name, _ in INSTALL.items) == SKILLS
 
 
 def how_it_works(theme: str, phone: bool) -> None:

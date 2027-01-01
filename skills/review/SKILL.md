@@ -54,7 +54,7 @@ Review in this priority order:
 1. Read the PR description -- what is this trying to do?
 2. Check the test diff first -- does the tested behavior match the description?
 3. Read the implementation diff
-4. Run the code locally if the change is significant
+4. Run the code locally if the change is significant (author you do not trust: read it first, run it with no credentials in reach)
 5. Check CI status -- what's passing/failing?
 6. Consider: how would this break in production?
 7. Write comments grouped by severity

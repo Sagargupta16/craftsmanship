@@ -136,7 +136,7 @@ Before publishing a repo publicly, scan for leaked secrets:
 git log -p | grep -iE 'api[_-]?key|secret|password|token|bearer' | grep -v example
 
 # Dedicated tools
-gitleaks detect --source=. --verbose
+gitleaks detect --source=. --verbose --redact
 trufflehog git file://. --only-verified
 
 # GitHub's own scanner runs automatically on public repos

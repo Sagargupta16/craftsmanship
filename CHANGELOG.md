@@ -4,6 +4,12 @@ Entries are dated, not versioned. There are no git tags or GitHub releases: the
 `skills` CLI installs from the default branch, so the newest commit on `main` is
 the release.
 
+## 2027-01-01
+
+### Fixed
+- **guard** and **audit** -- the `gitleaks` command now passes `--redact`, so a scan no longer prints the secrets it finds into the terminal or the agent's transcript
+- **review** -- running a change locally now says to read code from an author you do not trust first, and to run it with no credentials in reach
+
 ## 2026-12-31
 
 ### Added

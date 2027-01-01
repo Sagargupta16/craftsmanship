@@ -62,7 +62,7 @@ AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
 git diff --cached | grep -iE 'api[_-]?key|secret|password|token|bearer' | grep -v example
 
 # Tools
-gitleaks detect --source=. --verbose
+gitleaks detect --source=. --verbose --redact
 trufflehog git file://. --only-verified
 ```
 
